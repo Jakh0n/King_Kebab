@@ -47,6 +47,9 @@ app.use(express.json());
 // Serve static files for uploads
 app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 
+// Health check for uptime pings (cron-job.org) — before rate limiter
+app.get("/health", (req, res) => res.status(200).send("ok"));
+
 // Mini App bot webhook — before rate limiter (Telegram retries)
 app.use("/api/telegram-miniapp", miniAppBotRoutes);
 
